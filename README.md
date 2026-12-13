@@ -9,6 +9,12 @@
 
 Before running the application, make sure you have **Docker** and **Docker Compose** installed on your machine.
 
+### 0. Prerequisites
+- **Docker** and **Docker Compose** (e.g., Docker Desktop on Windows/macOS or Docker Engine + Compose plugin on Linux)
+- **Git** (optional, for cloning the repository)
+
+> **Note:** You do **not** need to install Java (JDK) or Node.js locally to run the application—everything is compiled automatically inside the Docker multi-stage build.
+
 ### 1. Environment Configuration (`.env`)
 Create a `.env` file in the root directory of the project (the same folder as `docker-compose.yml`). This file must **not** be tracked by Git.
 
@@ -20,19 +26,18 @@ JWT_SECRET=<jwt_secret>
 PASS_HASH=<application_admin_user_password_hash>
 ```
 
-### 2. Build JAR
-To build the app, run:
+### 2. Build and Run in Docker
+To build the frontend & backend inside Docker and start the application along with the database in the background, run:
 ```bash
-cd backend && ./gradlew clean bootJar && cd ..
+docker compose up -d --build
 ```
 
-### 3. Run in Docker
-To start the app and database in Docker with force image rebuild, run:
+To view application logs:
 ```bash
-docker compose up --build
+docker compose logs -f
 ```
 
-### 4. Stop Docker
+### 3. Stop Docker
 To stop Docker containers:
 ```bash
 docker compose down
