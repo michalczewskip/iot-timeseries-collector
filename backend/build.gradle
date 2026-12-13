@@ -92,7 +92,7 @@ tasks.named('bootJar') {
 
 openApiGenerate {
 	generatorName = "spring"
-	inputSpec = layout.projectDirectory.dir("/src/main/resources/api/zai-api-26z.yaml").getAsFile()
+	inputSpec = layout.projectDirectory.file("src/main/resources/api/zai-api-26z.yaml").asFile.path
 	outputDir = layout.buildDirectory.dir("generated").get().asFile.path
 
 	apiPackage = "pl.edu.pw.elka.iottimeseriescollector.api"
