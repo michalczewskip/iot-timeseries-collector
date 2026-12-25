@@ -15,9 +15,10 @@ export interface DataSeries {
 
 interface SeriesManagementProps {
     token: string | null;
+    onSeriesChange?: () => void;
 }
 
-export const SeriesManagement: React.FC<SeriesManagementProps> = ({ token }) => {
+export const SeriesManagement: React.FC<SeriesManagementProps> = ({ token, onSeriesChange }) => {
     const [seriesList, setSeriesList] = useState<DataSeries[]>([]);
     const [loading, setLoading] = useState<boolean>(true);
     const [error, setError] = useState<string>('');
@@ -85,7 +86,10 @@ export const SeriesManagement: React.FC<SeriesManagementProps> = ({ token }) => 
         }
 
         setSuccessMsg(editingSeries ? 'Seria została zaktualizowana.' : 'Seria została pomyślnie utworzona.');
-        fetchSeries();
+        await fetchSeries();
+        if (onSeriesChange) {
+            onSeriesChange();
+        }
     };
 
     const handleOpenCreateModal = () => {
@@ -121,7 +125,10 @@ export const SeriesManagement: React.FC<SeriesManagementProps> = ({ token }) => 
             }
 
             setSuccessMsg('Seria została pomyślnie usunięta.');
-            fetchSeries();
+            await fetchSeries();
+            if (onSeriesChange) {
+                onSeriesChange();
+            }
         } catch (err: any) {
             setError(err.message || 'Wystąpił błąd podczas usuwania.');
         } finally {
@@ -171,43 +178,43 @@ export const SeriesManagement: React.FC<SeriesManagementProps> = ({ token }) => 
                     <div className="table-responsive">
                         <table className="series-table" aria-label="Lista serii pomiarowych">
                             <thead>
-                                <tr>
-                                    <th>Nazwa serii</th>
-                                    <th>Zakres (Min - Max)</th>
-                                    <th>Jednostka</th>
-                                    <th>Akcje</th>
-                                </tr>
+                            <tr>
+                                <th>Nazwa serii</th>
+                                <th>Zakres (Min - Max)</th>
+                                <th>Jednostka</th>
+                                <th>Akcje</th>
+                            </tr>
                             </thead>
                             <tbody>
-                                {seriesList.map((item) => (
-                                    <tr key={item.id}>
-                                        <td className="series-cell-with-indicator">
-                                            {/* Pionowy pasek koloru na pełną wysokość wiersza przy lewym brzegu */}
-                                            <span 
-                                                className="series-row-indicator" 
-                                                style={{ backgroundColor: item.color }} 
-                                                title={`Kolor: ${item.color}`}
-                                            />
-                                            <strong>{item.name}</strong>
-                                        </td>
-                                        <td data-label="Zakres:">{item.minValue} do {item.maxValue}</td>
-                                        <td data-label="Jednostka:">{item.unit || '-'}</td>
-                                        <td className="series-actions-cell">
-                                            <button 
-                                                onClick={() => handleEditClick(item)} 
-                                                className="btn btn-sm btn-edit"
-                                            >
-                                                Edytuj
-                                            </button>
-                                            <button 
-                                                onClick={() => handleDeleteClick(item)} 
-                                                className="btn btn-sm btn-delete"
-                                            >
-                                                Usuń
-                                            </button>
-                                        </td>
-                                    </tr>
-                                ))}
+                            {seriesList.map((item) => (
+                                <tr key={item.id}>
+                                    <td className="series-cell-with-indicator">
+                                        {/* Pionowy pasek koloru na pełną wysokość wiersza przy lewym brzegu */}
+                                        <span
+                                            className="series-row-indicator"
+                                            style={{ backgroundColor: item.color }}
+                                            title={`Kolor: ${item.color}`}
+                                        />
+                                        <strong>{item.name}</strong>
+                                    </td>
+                                    <td data-label="Zakres:">{item.minValue} do {item.maxValue}</td>
+                                    <td data-label="Jednostka:">{item.unit || '-'}</td>
+                                    <td className="series-actions-cell">
+                                        <button
+                                            onClick={() => handleEditClick(item)}
+                                            className="btn btn-sm btn-edit"
+                                        >
+                                            Edytuj
+                                        </button>
+                                        <button
+                                            onClick={() => handleDeleteClick(item)}
+                                            className="btn btn-sm btn-delete"
+                                        >
+                                            Usuń
+                                        </button>
+                                    </td>
+                                </tr>
+                            ))}
                             </tbody>
                         </table>
                     </div>
