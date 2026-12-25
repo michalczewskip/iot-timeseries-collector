@@ -17,7 +17,7 @@ CITIES = [
         "lat": 52.2297,
         "lon": 21.0122,
         "color": "#E74C3C",  # Czerwony
-        "series_name": "Temperatura - Warszawa (Open-Meteo)",
+        "series_name": "Temperatura - Warszawa",
         "sensor_name": "Stacja Meteo - Warszawa"
     },
     {
@@ -25,7 +25,7 @@ CITIES = [
         "lat": 51.5074,
         "lon": -0.1278,
         "color": "#3498DB",  # Niebieski
-        "series_name": "Temperatura - Londyn (Open-Meteo)",
+        "series_name": "Temperatura - Londyn",
         "sensor_name": "Stacja Meteo - Londyn"
     },
     {
@@ -33,7 +33,7 @@ CITIES = [
         "lat": 40.7128,
         "lon": -74.0060,
         "color": "#2ECC71",  # Zielony
-        "series_name": "Temperatura - Nowy Jork (Open-Meteo)",
+        "series_name": "Temperatura - Nowy Jork",
         "sensor_name": "Stacja Meteo - Nowy Jork"
     }
 ]
