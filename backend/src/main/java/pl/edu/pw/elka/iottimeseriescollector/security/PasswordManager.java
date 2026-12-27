@@ -1,27 +1,26 @@
 package pl.edu.pw.elka.iottimeseriescollector.security;
 
+import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Component;
-
-import java.nio.charset.StandardCharsets;
-import java.security.MessageDigest;
-import java.security.NoSuchAlgorithmException;
-import java.util.HexFormat;
 
 @Component
 public class PasswordManager {
-    private static final String ALGORITHM = "SHA-256";
+
+    private final PasswordEncoder passwordEncoder;
+
+    public PasswordManager() {
+        this.passwordEncoder = new BCryptPasswordEncoder(12);
+    }
 
     public boolean verifyPassword(String rawPassword, String savedHash) {
-        return hashPassword(rawPassword).equals(savedHash);
+        if (rawPassword == null || savedHash == null) {
+            return false;
+        }
+        return passwordEncoder.matches(rawPassword, savedHash);
     }
 
     public String hashPassword(String password) {
-        try {
-            MessageDigest digest = MessageDigest.getInstance(ALGORITHM);
-            byte[] hashBytes = digest.digest(password.getBytes(StandardCharsets.UTF_8));
-            return HexFormat.of().formatHex(hashBytes);
-        } catch (NoSuchAlgorithmException e) {
-            throw new IllegalStateException("Brak obsługi algorytmu SHA-256 w środowisku JRE", e);
-        }
+        return passwordEncoder.encode(password);
     }
 }
